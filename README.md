@@ -9,20 +9,47 @@
 
 ## Стек
 
-- JavaScript
+- JavaScript (TypeScript)
 
 ## Установка
-
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
 
 ```bash
 git clone https://github.com/pashathelooser/react-urfu-project-81.git
 cd react-urfu-project-81
+make install
 ```
 
 ## Использование
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+```ts
+import HexletCode from "@hexlet/code";
+
+const template = { name: "rob", job: "hexlet", gender: "m" };
+
+const form = HexletCode.formFor(template, { method: "post", url: "/users" }, (f) => {
+  f.input("name");
+  f.input("job", { as: "textarea" });
+  f.submit("Wow");
+});
+
+console.log(form);
+// <form method="post" action="/users">
+// <label for="name">Name</label>
+// <input name="name" type="text" value="rob">
+// <label for="job">Job</label>
+// <textarea cols="20" rows="40" name="job">hexlet</textarea>
+// <input type="submit" value="Wow">
+// </form>
+```
+
+## Команды
+
+- `make install` — установка зависимостей
+- `make test` — запуск тестов
+- `make lint` — проверка линтером и форматтером
+- `make typecheck` — проверка типов
+- `make build` — сборка
+- `make develop` — запуск в режиме разработки
 
 ---
 
