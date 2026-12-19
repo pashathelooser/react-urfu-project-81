@@ -58,11 +58,22 @@ export default class HexletCode {
   static formFor(template: Template, options: FormOptions, builder: Builder): string {
     const f = new FormBuilder(template);
     builder(f);
-    const form = new Tag(
-      "form",
-      { method: options.method ?? "post", action: options.url ?? "#" },
-      `\n${f.lines().join("\n")}\n`,
-    );
-    return form.toString();
+    const lines = f.lines();
+    const content = lines.length > 0 ? `\n${lines.join("\n")}\n` : "";
+    return new Tag("form", formAttrs(options), content).toString();
   }
 }
+
+const formAttrs = (options: FormOptions): Record<string, string> => {
+  const attrs: Record<string, string> = {};
+  for (const [key, value] of Object.entries(options)) {
+    attrs[key === "url" ? "action" : key] = String(value);
+  }
+  if (options.url === undefined) {
+    attrs.action = "#";
+  }
+  if (options.method === undefined) {
+    attrs.method = "post";
+  }
+  return attrs;
+};

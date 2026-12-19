@@ -52,6 +52,16 @@ describe("HexletCode.formFor", () => {
     ).toThrow("Field age does not exist in the template.");
   });
 
+  it("builds an empty form with default attrs", () => {
+    const form = HexletCode.formFor(template, {}, () => {});
+    expect(form).toBe('<form action="#" method="post"></form>');
+  });
+
+  it("builds an empty form with url", () => {
+    const form = HexletCode.formFor(template, { url: "/users" }, () => {});
+    expect(form).toBe('<form action="/users" method="post"></form>');
+  });
+
   it("allows reusing the same template data in several places", () => {
     const data = { name: "rob" };
     const first = HexletCode.formFor(data, { url: "/a" }, (f) => {
