@@ -22,12 +22,7 @@ describe("HexletCode.formFor", () => {
       f.input("name");
     });
     expect(form).toBe(
-      [
-        '<form method="post" action="#">',
-        '<label for="name">Name</label>',
-        '<input name="name" type="text" value="rob">',
-        "</form>",
-      ].join("\n"),
+      '<form method="post" action="#"><label for="name">Name</label><input name="name" type="text" value="rob"></form>',
     );
   });
 
@@ -59,13 +54,7 @@ describe("HexletCode.formFor", () => {
       f.submit();
     });
     expect(form).toBe(
-      [
-        '<form method="post" action="#">',
-        '<label for="job" class="label-lg">Profession</label>',
-        '<input name="job" type="text" value="hexlet">',
-        '<input type="submit" value="Save">',
-        "</form>",
-      ].join("\n"),
+      '<form method="post" action="#"><label for="job" class="label-lg">Profession</label><input name="job" type="text" value="hexlet"><input type="submit" value="Save"></form>',
     );
   });
 

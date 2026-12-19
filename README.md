@@ -34,13 +34,7 @@ const form = HexletCode.formFor(template, { method: "post", url: "/users" }, (f)
 });
 
 console.log(form);
-// <form method="post" action="/users">
-// <label for="name">Name</label>
-// <input name="name" type="text" value="rob">
-// <label for="job">Job</label>
-// <textarea cols="20" rows="40" name="job">hexlet</textarea>
-// <input type="submit" value="Wow">
-// </form>
+// <form method="post" action="/users"><label for="name">Name</label><input name="name" type="text" value="rob"><label for="job">Job</label><textarea cols="20" rows="40" name="job">hexlet</textarea><input type="submit" value="Wow"></form>
 ```
 
 Полю можно передать дополнительные атрибуты, а textarea — переопределить размеры:

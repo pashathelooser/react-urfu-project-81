@@ -18,7 +18,7 @@ export const renderField = (field: Field): string => {
         value: field.value,
         ...field.attrs,
       });
-      return [renderLabel(field), control.toString()].join("\n");
+      return renderLabel(field) + control.toString();
     }
     case "textarea": {
       const control = new Tag(
@@ -26,7 +26,7 @@ export const renderField = (field: Field): string => {
         { cols: field.cols, rows: field.rows, name: field.name, ...field.attrs },
         field.value,
       );
-      return [renderLabel(field), control.toString()].join("\n");
+      return renderLabel(field) + control.toString();
     }
     case "submit":
       return new Tag("input", { type: "submit", value: field.value }).toString();
@@ -48,7 +48,6 @@ export const formAttrs = (options: FormOptions): Record<string, string> => {
 };
 
 export const renderForm = (fields: Field[], options: FormOptions): string => {
-  const inner = fields.map(renderField).join("\n");
-  const content = fields.length > 0 ? `\n${inner}\n` : "";
+  const content = fields.map(renderField).join("");
   return new Tag("form", formAttrs(options), content).toString();
 };
