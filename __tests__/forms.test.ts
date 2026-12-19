@@ -52,6 +52,29 @@ describe("HexletCode.formFor", () => {
     ).toThrow("Field age does not exist in the template.");
   });
 
+  it("submit uses Save by default", () => {
+    const form = HexletCode.formFor(template, {}, (f) => {
+      f.submit();
+    });
+    expect(form).toContain('<input type="submit" value="Save">');
+  });
+
+  it("supports label and labelHtml options", () => {
+    const form = HexletCode.formFor(template, { method: "post" }, (f) => {
+      f.input("job", { label: "Profession", labelHtml: { class: "label-lg" } });
+      f.submit();
+    });
+    expect(form).toBe(
+      [
+        '<form method="post" action="#">',
+        '<label for="job" class="label-lg">Profession</label>',
+        '<input name="job" type="text" value="hexlet">',
+        '<input type="submit" value="Save">',
+        "</form>",
+      ].join("\n"),
+    );
+  });
+
   it("appends extra attributes to input", () => {
     const form = HexletCode.formFor(template, {}, (f) => {
       f.input("name", { class: "user-input" });

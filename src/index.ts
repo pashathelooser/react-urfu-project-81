@@ -7,6 +7,8 @@ export type InputOptions = {
   type?: string;
   cols?: number;
   rows?: number;
+  label?: string;
+  labelHtml?: Record<string, string | number>;
   [attr: string]: string | number | undefined;
 };
 
@@ -32,8 +34,9 @@ export class FormBuilder {
 
   input(name: string, options: InputOptions = {}): void {
     const value = this.#valueFor(name);
-    this.#lines.push(new Tag("label", { for: name }, capitalize(name)).toString());
-    const { as, type, cols, rows, ...rest } = options;
+    const { as, type, cols, rows, label, labelHtml, ...rest } = options;
+    const labelAttrs = { for: name, ...labelHtml };
+    this.#lines.push(new Tag("label", labelAttrs, label ?? capitalize(name)).toString());
     if (as === "textarea") {
       this.#lines.push(
         new Tag(
@@ -47,7 +50,7 @@ export class FormBuilder {
     this.#lines.push(new Tag("input", { name, type: type ?? "text", value, ...rest }).toString());
   }
 
-  submit(value: string): void {
+  submit(value = "Save"): void {
     this.#lines.push(new Tag("input", { type: "submit", value }).toString());
   }
 
