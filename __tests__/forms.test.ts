@@ -52,6 +52,20 @@ describe("HexletCode.formFor", () => {
     ).toThrow("Field age does not exist in the template.");
   });
 
+  it("appends extra attributes to input", () => {
+    const form = HexletCode.formFor(template, {}, (f) => {
+      f.input("name", { class: "user-input" });
+    });
+    expect(form).toContain('<input name="name" type="text" value="rob" class="user-input">');
+  });
+
+  it("overrides textarea rows and cols", () => {
+    const form = HexletCode.formFor(template, { url: "#" }, (f) => {
+      f.input("job", { as: "textarea", rows: 50, cols: 50 });
+    });
+    expect(form).toContain('<textarea cols="50" rows="50" name="job">hexlet</textarea>');
+  });
+
   it("builds an empty form with default attrs", () => {
     const form = HexletCode.formFor(template, {}, () => {});
     expect(form).toBe('<form action="#" method="post"></form>');

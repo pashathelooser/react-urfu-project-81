@@ -43,6 +43,17 @@ console.log(form);
 // </form>
 ```
 
+Полю можно передать дополнительные атрибуты, а textarea — переопределить размеры:
+
+```ts
+const form = HexletCode.formFor(template, {}, (f) => {
+  f.input("name", { class: "user-input" });
+  f.input("job", { as: "textarea", rows: 50, cols: 50 });
+});
+```
+
+Если поля нет в шаблоне, будет ошибка: `Field age does not exist in the template.`
+
 ## Команды
 
 - `make install` — установка зависимостей

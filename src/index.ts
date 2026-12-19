@@ -5,6 +5,9 @@ export type Template = Record<string, string | number | boolean>;
 export type InputOptions = {
   as?: "input" | "textarea";
   type?: string;
+  cols?: number;
+  rows?: number;
+  [attr: string]: string | number | undefined;
 };
 
 export type FormOptions = {
@@ -30,12 +33,18 @@ export class FormBuilder {
   input(name: string, options: InputOptions = {}): void {
     const value = this.#valueFor(name);
     this.#lines.push(new Tag("label", { for: name }, capitalize(name)).toString());
-    if (options.as === "textarea") {
-      this.#lines.push(new Tag("textarea", { cols: "20", rows: "40", name }, value).toString());
+    const { as, type, cols, rows, ...rest } = options;
+    if (as === "textarea") {
+      this.#lines.push(
+        new Tag(
+          "textarea",
+          { cols: cols ?? 20, rows: rows ?? 40, name, ...rest },
+          value,
+        ).toString(),
+      );
       return;
     }
-    const type = options.type ?? "text";
-    this.#lines.push(new Tag("input", { name, type, value }).toString());
+    this.#lines.push(new Tag("input", { name, type: type ?? "text", value, ...rest }).toString());
   }
 
   submit(value: string): void {

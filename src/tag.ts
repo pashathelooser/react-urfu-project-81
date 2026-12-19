@@ -1,4 +1,4 @@
-export type Attributes = Record<string, string>;
+export type Attributes = Record<string, string | number>;
 
 const VOID_TAGS = new Set([
   "area",
@@ -31,7 +31,7 @@ export default class Tag {
 
   toString(): string {
     const attrs = Object.entries(this.#attrs)
-      .map(([name, value]) => `${name}="${value}"`)
+      .map(([name, value]) => `${name}="${String(value)}"`)
       .join(" ");
     const open = attrs === "" ? `<${this.#name}>` : `<${this.#name} ${attrs}>`;
     if (VOID_TAGS.has(this.#name)) {
