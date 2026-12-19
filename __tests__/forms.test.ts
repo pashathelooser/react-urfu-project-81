@@ -1,5 +1,9 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import HexletCode from "../src/index.js";
+
+const fixture = (name: string): string =>
+  readFileSync(new URL(`../__fixtures__/${name}`, import.meta.url), "utf8");
 
 describe("HexletCode.formFor", () => {
   const template = { name: "rob", job: "hexlet", gender: "m" };
@@ -10,17 +14,7 @@ describe("HexletCode.formFor", () => {
       f.input("job", { as: "textarea" });
       f.submit("Wow");
     });
-    expect(form).toBe(
-      [
-        '<form method="post" action="/users">',
-        '<label for="name">Name</label>',
-        '<input name="name" type="text" value="rob">',
-        '<label for="job">Job</label>',
-        '<textarea cols="20" rows="40" name="job">hexlet</textarea>',
-        '<input type="submit" value="Wow">',
-        "</form>",
-      ].join("\n"),
-    );
+    expect(form).toBe(fixture("basic_form.html"));
   });
 
   it("uses default action when url is not provided", () => {
