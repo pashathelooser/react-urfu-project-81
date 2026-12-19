@@ -1,0 +1,47 @@
+# Name of workflow
+name: TypeScript CI
+
+# Trigger the workflow on push or pull request
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+env:
+  CI: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    strategy:
+      matrix:
+        node-version: [24.x]
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: "npm"
+      - run: make install
+      - run: make lint
+      # oxlint не смотрит типы, поэтому type-aware правила заменяет прогон tsc
+      - run: make typecheck
+      # Пороги покрытия живут в vitest.config.ts — шаг падает,
+      # когда покрытие проседает, и бейджик CI отражает покрытие
+      - run: make test-coverage
