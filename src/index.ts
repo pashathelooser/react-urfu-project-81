@@ -9,7 +9,7 @@ export type InputOptions = {
   rows?: number;
   label?: string;
   labelHtml?: Record<string, string | number>;
-  [attr: string]: string | number | undefined;
+  [attr: string]: unknown;
 };
 
 export type FormOptions = {
@@ -37,17 +37,18 @@ export class FormBuilder {
     const { as, type, cols, rows, label, labelHtml, ...rest } = options;
     const labelAttrs = { for: name, ...labelHtml };
     this.#lines.push(new Tag("label", labelAttrs, label ?? capitalize(name)).toString());
+    const extra = Object.fromEntries(Object.entries(rest).map(([key, val]) => [key, String(val)]));
     if (as === "textarea") {
       this.#lines.push(
         new Tag(
           "textarea",
-          { cols: cols ?? 20, rows: rows ?? 40, name, ...rest },
+          { cols: cols ?? 20, rows: rows ?? 40, name, ...extra },
           value,
         ).toString(),
       );
       return;
     }
-    this.#lines.push(new Tag("input", { name, type: type ?? "text", value, ...rest }).toString());
+    this.#lines.push(new Tag("input", { name, type: type ?? "text", value, ...extra }).toString());
   }
 
   submit(value = "Save"): void {
