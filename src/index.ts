@@ -1,3 +1,5 @@
+import Tag from "./tag.js";
+
 export type Template = Record<string, string | number | boolean>;
 
 export type InputOptions = {
@@ -12,6 +14,8 @@ export type FormOptions = {
 
 export type Builder = (f: FormBuilder) => void;
 
+export { default as Tag } from "./tag.js";
+
 const capitalize = (value: string): string => value.charAt(0).toUpperCase() + value.slice(1);
 
 export class FormBuilder {
@@ -25,17 +29,17 @@ export class FormBuilder {
 
   input(name: string, options: InputOptions = {}): void {
     const value = this.#valueFor(name);
-    this.#lines.push(`<label for="${name}">${capitalize(name)}</label>`);
+    this.#lines.push(new Tag("label", { for: name }, capitalize(name)).toString());
     if (options.as === "textarea") {
-      this.#lines.push(`<textarea cols="20" rows="40" name="${name}">${value}</textarea>`);
+      this.#lines.push(new Tag("textarea", { cols: "20", rows: "40", name }, value).toString());
       return;
     }
     const type = options.type ?? "text";
-    this.#lines.push(`<input name="${name}" type="${type}" value="${value}">`);
+    this.#lines.push(new Tag("input", { name, type, value }).toString());
   }
 
   submit(value: string): void {
-    this.#lines.push(`<input type="submit" value="${value}">`);
+    this.#lines.push(new Tag("input", { type: "submit", value }).toString());
   }
 
   #valueFor(name: string): string {
@@ -54,12 +58,11 @@ export default class HexletCode {
   static formFor(template: Template, options: FormOptions, builder: Builder): string {
     const f = new FormBuilder(template);
     builder(f);
-    const attrs = [`method="${options.method ?? "post"}"`];
-    if (options.url !== undefined) {
-      attrs.push(`action="${options.url}"`);
-    } else {
-      attrs.push('action="#"');
-    }
-    return [`<form ${attrs.join(" ")}>`, ...f.lines(), "</form>"].join("\n");
+    const form = new Tag(
+      "form",
+      { method: options.method ?? "post", action: options.url ?? "#" },
+      `\n${f.lines().join("\n")}\n`,
+    );
+    return form.toString();
   }
 }
